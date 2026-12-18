@@ -1,0 +1,8 @@
+# /etc/ssh/sshd_config, lines that differ from the defaults  (snapshot 2026-11-30, fictional)
+Port 22
+PermitRootLogin yes
+PasswordAuthentication yes
+PubkeyAuthentication yes
+MaxAuthTries 6
+X11Forwarding yes
+# No AllowUsers line. No fail2ban or similar on the server.

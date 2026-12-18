@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1150 760" width="1150" height="760" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+<title>Vidyanta portal architecture (as built, no trust boundaries)</title>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#475569"/></marker></defs>
+<rect width="1150" height="760" fill="#ffffff"/>
+<text x="30" y="34" font-size="20" font-weight="700" fill="#1e1b4b">Vidyanta portal: as built</text>
+<text x="30" y="56" font-size="13" fill="#475569">Fictional. Flows are numbered as in portal-overview.md. Trust boundaries are not drawn: adding them is your job.</text>
+<rect x="280" y="80" width="560" height="600" rx="14" fill="#f8fafc" stroke="#cbd5e1"/>
+<text x="296" y="102" font-size="13" font-weight="600" fill="#64748b">One rented server (Ubuntu + Docker)</text>
+<rect x="30" y="130" width="200" height="70" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+<text x="130.0" y="162.0" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">Students and faculty</text>
+<text x="130.0" y="180.0" font-size="12" fill="#475569" text-anchor="middle">browser or phone</text>
+<rect x="30" y="290" width="200" height="70" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+<text x="130.0" y="322.0" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">Admins (IT office)</text>
+<text x="130.0" y="340.0" font-size="12" fill="#475569" text-anchor="middle">browser</text>
+<rect x="30" y="600" width="200" height="70" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+<text x="130.0" y="632.0" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">IT staff laptop</text>
+<text x="130.0" y="650.0" font-size="12" fill="#475569" text-anchor="middle">SSH client</text>
+<rect x="300" y="130" width="220" height="70" rx="16" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.6"/>
+<text x="410.0" y="162.0" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">nginx</text>
+<text x="410.0" y="180.0" font-size="12" fill="#475569" text-anchor="middle">reverse proxy, ports 80/443</text>
+<rect x="300" y="300" width="220" height="70" rx="16" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.6"/>
+<text x="410.0" y="332.0" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">Portal API</text>
+<text x="410.0" y="350.0" font-size="12" fill="#475569" text-anchor="middle">Node.js + Express, port 3000</text>
+<rect x="300" y="470" width="220" height="60" fill="#ecfeff"/>
+<line x1="300" y1="470" x2="520" y2="470" stroke="#0e7490" stroke-width="2"/>
+<line x1="300" y1="530" x2="520" y2="530" stroke="#0e7490" stroke-width="2"/>
+<text x="410.0" y="497.0" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">Uploads folder</text>
+<text x="410.0" y="515.0" font-size="12" fill="#475569" text-anchor="middle">/srv/portal/uploads</text>
+<rect x="300" y="600" width="220" height="60" rx="16" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.6"/>
+<text x="410.0" y="627.0" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">sshd</text>
+<text x="410.0" y="645.0" font-size="12" fill="#475569" text-anchor="middle">port 22</text>
+<rect x="600" y="150" width="220" height="60" fill="#ecfeff"/>
+<line x1="600" y1="150" x2="820" y2="150" stroke="#0e7490" stroke-width="2"/>
+<line x1="600" y1="210" x2="820" y2="210" stroke="#0e7490" stroke-width="2"/>
+<text x="710.0" y="177.0" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">Redis</text>
+<text x="710.0" y="195.0" font-size="12" fill="#475569" text-anchor="middle">sessions</text>
+<rect x="600" y="360" width="220" height="60" fill="#ecfeff"/>
+<line x1="600" y1="360" x2="820" y2="360" stroke="#0e7490" stroke-width="2"/>
+<line x1="600" y1="420" x2="820" y2="420" stroke="#0e7490" stroke-width="2"/>
+<text x="710.0" y="387.0" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">PostgreSQL 13</text>
+<text x="710.0" y="405.0" font-size="12" fill="#475569" text-anchor="middle">students, marks, fees, users</text>
+<rect x="600" y="500" width="220" height="70" rx="16" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.6"/>
+<text x="710.0" y="532.0" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">Backup job</text>
+<text x="710.0" y="550.0" font-size="12" fill="#475569" text-anchor="middle">cron 02:00, backup.sh</text>
+<rect x="900" y="100" width="220" height="70" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+<text x="1010.0" y="132.0" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">PayRail</text>
+<text x="1010.0" y="150.0" font-size="12" fill="#475569" text-anchor="middle">payment gateway (external)</text>
+<rect x="900" y="300" width="220" height="70" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+<text x="1010.0" y="332.0" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">MailDrift</text>
+<text x="1010.0" y="350.0" font-size="12" fill="#475569" text-anchor="middle">email API (external)</text>
+<rect x="900" y="500" width="220" height="70" fill="#ecfeff"/>
+<line x1="900" y1="500" x2="1120" y2="500" stroke="#0e7490" stroke-width="2"/>
+<line x1="900" y1="570" x2="1120" y2="570" stroke="#0e7490" stroke-width="2"/>
+<text x="1010.0" y="532.0" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">Object storage</text>
+<text x="1010.0" y="550.0" font-size="12" fill="#475569" text-anchor="middle">bucket vidyanta-backups</text>
+<polyline points="230,165 300,165" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="265" y="157" font-size="12" fill="#1e293b" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">F1</text>
+<polyline points="230,325 262,325 262,185 300,185" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="256" y="250" font-size="12" fill="#1e293b" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="4">F11 /admin/</text>
+<polyline points="410,200 410,300" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="424" y="254" font-size="12" fill="#1e293b" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4">F2</text>
+<polyline points="520,315 560,315 560,180 600,180" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="574" y="250" font-size="12" fill="#1e293b" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4">F4</text>
+<polyline points="520,350 560,350 560,390 600,390" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="574" y="376" font-size="12" fill="#1e293b" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4">F3</text>
+<polyline points="410,370 410,470" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="424" y="424" font-size="12" fill="#1e293b" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4">F5</text>
+<polyline points="300,500 288,500 288,150 300,150" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="276" y="440" font-size="12" fill="#1e293b" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="4">F5b /uploads/</text>
+<polyline points="520,335 880,335 900,335" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="740" y="327" font-size="12" fill="#1e293b" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">F6 reset emails (API key)</text>
+<polyline points="130,130 130,70 1010,70 1010,100" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="850" y="64" font-size="12" fill="#1e293b" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">F7 pay fees (redirect)</text>
+<polyline points="900,135 860,135 860,285 540,285 540,310 520,310" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="700" y="279" font-size="12" fill="#1e293b" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">F8 payment webhook</text>
+<polyline points="710,500 710,420" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="722" y="464" font-size="12" fill="#1e293b" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4">reads</text>
+<polyline points="820,535 900,535" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="860" y="527" font-size="12" fill="#1e293b" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">F9</text>
+<polyline points="230,635 300,635" fill="none" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="265" y="627" font-size="12" fill="#1e293b" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">F10</text>
+<rect x="30" y="694" width="30" height="20" fill="#ffffff" stroke="#334155"/>
+<text x="68" y="709" font-size="12" fill="#334155">External entity</text>
+<rect x="190" y="694" width="30" height="20" rx="8" fill="#ede9fe" stroke="#6d28d9"/>
+<text x="228" y="709" font-size="12" fill="#334155">Process</text>
+<rect x="310" y="694" width="30" height="20" fill="#ecfeff"/><line x1="310" y1="694" x2="340" y2="694" stroke="#0e7490" stroke-width="2"/><line x1="310" y1="714" x2="340" y2="714" stroke="#0e7490" stroke-width="2"/>
+<text x="348" y="709" font-size="12" fill="#334155">Data store</text>
+<line x1="450" y1="704" x2="490" y2="704" stroke="#475569" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="498" y="709" font-size="12" fill="#334155">Data flow (numbered)</text>
+<text x="30" y="742" font-size="12" fill="#64748b">EdVyro project pack. Fictional system for practice.</text>
+</svg>

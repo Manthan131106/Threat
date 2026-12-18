@@ -1,0 +1,32 @@
+%% Vidyanta portal, as built. Paste into https://mermaid.live or a GitHub Markdown file.
+%% Trust boundaries are NOT drawn: adding them is part of your task.
+flowchart LR
+  users["Students and faculty<br/>browser or phone"]
+  admins["Admins (IT office)<br/>browser"]
+  itstaff["IT staff laptop"]
+  subgraph server["One rented server (Ubuntu + Docker)"]
+    nginx("nginx<br/>ports 80 and 443")
+    api("Portal API<br/>Node.js + Express, port 3000")
+    uploads[("Uploads folder")]
+    redis[("Redis<br/>sessions")]
+    pg[("PostgreSQL 13<br/>students, marks, fees, users")]
+    backup("Backup job<br/>cron 02:00")
+    sshd("sshd<br/>port 22")
+  end
+  payrail["PayRail<br/>payment gateway"]
+  maildrift["MailDrift<br/>email API"]
+  bucket[("Object storage<br/>vidyanta-backups")]
+
+  users -- "F1 pages and API" --> nginx
+  admins -- "F11 /admin/" --> nginx
+  nginx -- "F2 HTTP :3000" --> api
+  api -- "F3 SQL" --> pg
+  api -- "F4 sessions" --> redis
+  api -- "F5 save uploads" --> uploads
+  uploads -- "F5b /uploads/ served directly" --> nginx
+  api -- "F6 reset emails (API key)" --> maildrift
+  users -- "F7 pay fees (redirect)" --> payrail
+  payrail -- "F8 payment webhook" --> api
+  backup -- "reads" --> pg
+  backup -- "F9 nightly dump" --> bucket
+  itstaff -- "F10 SSH" --> sshd

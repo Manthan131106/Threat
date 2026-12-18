@@ -1,0 +1,31 @@
+# /srv/portal/docker-compose.yml  (snapshot 2026-11-30, fictional)
+services:
+  api:
+    build: .
+    env_file: /srv/portal/.env
+    ports:
+      - "3000:3000"
+    volumes:
+      - /srv/portal/uploads:/app/uploads
+      - /var/run/docker.sock:/var/run/docker.sock   # lets the admin panel restart containers
+    restart: always
+
+  db:
+    image: postgres:13
+    environment:
+      POSTGRES_USER: portal
+      POSTGRES_PASSWORD: portal123
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: always
+
+  redis:
+    image: redis:7
+    ports:
+      - "127.0.0.1:6379:6379"
+    restart: always
+
+volumes:
+  pgdata: {}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Threat Model and Secure Configuration - EdVyro project pack</title>
+<style>
+:root{--ink:#20152b;--copy:#4f5869;--accent:#6d28d9;--soft:#f4effc;--line:#e4dcef}
+*{box-sizing:border-box}
+body{margin:0;background:#faf8fd;color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{width:min(860px,calc(100% - 28px));margin:28px auto 56px}
+header{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+header svg{width:46px;height:46px;flex:none}
+header span{font-weight:800;color:#4c1d95;letter-spacing:.01em}
+article{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,5vw,42px)}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(1.9rem,5.5vw,2.8rem);line-height:1.08;margin:8px 0 12px;text-wrap:balance}
+h2{font-size:1.2rem;margin:34px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+p,li,td{color:var(--copy)}
+strong{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chips span{padding:6px 11px;border-radius:999px;background:var(--soft);color:#4c1d95;font-weight:700;font-size:.85rem}
+.brief{background:var(--soft);border-radius:16px;padding:4px 20px;border-left:4px solid var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{width:38%;word-break:break-word}
+code{font:600 .86rem ui-monospace,Consolas,monospace;color:#3b0764}
+ol,ul{padding-left:22px} li{margin:6px 0}
+.checklist li::marker{content:"\2610  ";color:var(--accent)}
+.submit{border:2px solid var(--accent);border-radius:16px;padding:6px 20px}
+footer{margin-top:22px;font-size:.85rem;color:#6b7280}
+footer a,article a{color:var(--accent)}
+@media print{body{background:#fff}main{width:100%;margin:0}article{border:0;padding:0}h2{break-after:avoid}}
+</style></head>
+<body><main>
+<header><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="#1364d8"><path d="M3 10.417c0-3.198 0-4.797.378-5.335c.377-.537 1.88-1.052 4.887-2.081l.573-.196C10.405 2.268 11.188 2 12 2s1.595.268 3.162.805l.573.196c3.007 1.029 4.51 1.544 4.887 2.081C21 5.62 21 7.22 21 10.417v1.574c0 5.638-4.239 8.375-6.899 9.536C13.38 21.842 13.02 22 12 22s-1.38-.158-2.101-.473C7.239 20.365 3 17.63 3 11.991z" opacity=".5"/><path d="M13.5 15a1 1 0 0 1-1 1h-1a1 1 0 0 1-1-1v-1.401A2.999 2.999 0 0 1 12 8a3 3 0 0 1 1.5 5.599z"/></g></svg>
+<span>EdVyro project pack</span></header>
+<article>
+<div class="eyebrow">Cyber Security &middot; Task 1</div>
+<h1>Threat Model and Secure Configuration</h1>
+<p>Threat-model a small web application and create a prioritized hardening plan based on realistic assets and abuse cases.</p>
+<div class="chips"><span>Beginner-friendly</span><span>3–4 hours</span><span>17 files</span><span>Pack 2026.12</span></div>
+<h2>The brief</h2>
+<div class="brief"><p>Vidyanta College (fictional) runs its student portal on one rented server. In two months it saw a night of about 300 failed admin logins and a stolen faculty laptop that stayed logged in. <strong>Exams start in three weeks.</strong></p><p>The principal wants a threat model and a hardening plan that the one developer can carry out before then. You have the IT office's description of the system, its architecture diagram and a snapshot of the real configuration files with secrets removed. Every claim you make should point at a line in those files.</p><p>Defensive practice only: work on your own computer or virtual machine, never scan or test systems you do not own, and keep real names, passwords and personal data out of everything you submit.</p></div>
+<h2>What is in this pack</h2>
+<table><tr><td><code>system/portal-overview.md</code></td><td>Start here: the portal&#x27;s users, data, components, numbered data flows and what IT told you.</td></tr><tr><td><code>system/architecture.svg</code></td><td>The as-built architecture diagram (no trust boundaries yet).</td></tr><tr><td><code>system/architecture.mmd</code></td><td>The same diagram as Mermaid text, to edit at mermaid.live or on GitHub.</td></tr><tr><td><code>config/nginx.conf</code></td><td>nginx site settings (ports, TLS, uploads, admin). Snapshot with secrets removed: your evidence.</td></tr><tr><td><code>config/app.env.example</code></td><td>The portal API&#x27;s live settings with secrets replaced. Snapshot with secrets removed: your evidence.</td></tr><tr><td><code>config/ufw-status.txt</code></td><td>The server firewall rules. Snapshot with secrets removed: your evidence.</td></tr><tr><td><code>config/docker-compose.yml</code></td><td>How the API, database and Redis containers run. Snapshot with secrets removed: your evidence.</td></tr><tr><td><code>config/Dockerfile</code></td><td>How the API image is built. Snapshot with secrets removed: your evidence.</td></tr><tr><td><code>config/backup.sh</code></td><td>The nightly backup script. Snapshot with secrets removed: your evidence.</td></tr><tr><td><code>config/sshd_config.txt</code></td><td>SSH server settings that differ from the defaults. Snapshot with secrets removed: your evidence.</td></tr><tr><td><code>config/package.json</code></td><td>The API&#x27;s dependency versions. Snapshot with secrets removed: your evidence.</td></tr><tr><td><code>risk-register.xlsx</code></td><td>Scales, assets, risk register with automatic score and rank, heat map, STRIDE coverage, top 10 and the hardening plan.</td></tr><tr><td><code>templates/threat-model-template.docx</code></td><td>The threat model document: scope, diagram, assets, threat cards, priorities.</td></tr><tr><td><code>guides/stride-cheatsheet.md</code></td><td>The six STRIDE threats, which apply to which element, and how to write a threat well.</td></tr><tr><td><code>guides/drawing-the-diagram.md</code></td><td>How to add trust boundaries and entry points, and free tools to draw them.</td></tr><tr><td><code>examples/worked-example-canteen-app.md</code></td><td>A complete small threat model of a different app, to show the method.</td></tr><tr><td><code>checklist.md</code></td><td>Tick these off before you submit.</td></tr></table>
+<h2>Start here: your first hour</h2>
+<ol><li>Read <code>system/portal-overview.md</code> and open <code>system/architecture.svg</code>.</li><li>Read every file in <code>config/</code> once, noting anything that worries you with its file and line.</li><li>Redraw the diagram with trust boundaries (<code>guides/drawing-the-diagram.md</code>), starting from <code>architecture.mmd</code> or diagrams.net.</li><li>Fill the Assets sheet, then walk each element with <code>guides/stride-cheatsheet.md</code> and add threats to the Risk register.</li><li>Rate each threat with the Scales sheet, check the Heat map and STRIDE coverage, then build the Hardening plan from the Priorities sheet.</li></ol>
+<h2>Passing checklist</h2>
+<p>The reviewer checks each of these. Tick them off before you submit.</p>
+<ul class="checklist"><li>Diagram users, data, trust boundaries, and external dependencies.</li><li>List likely threats using STRIDE or a comparable method.</li><li>Rank risks by likelihood and impact.</li><li>Put your work and a short explanation in one public or view-only link.</li></ul>
+<h2>What strong work looks like</h2>
+<ul><li>A diagram with numbered flows, trust boundaries and entry points, including the third parties and the SSH path.</li><li>At least 12 specific threats across all six STRIDE letters, each with a precondition and file-and-line evidence.</li><li>Ratings with a sentence of reasoning, and a believable spread (not everything Critical).</li><li>A hardening plan of concrete setting changes, each with a repeatable check and the expected result.</li><li>A plan one developer can finish before exams, with the riskiest changes scheduled in a test window.</li></ul>
+<h2>Common mistakes</h2>
+<ul><li>Generic threats ("hackers attack the database") with no evidence.</li><li>Forgetting PayRail's webhook, the backup bucket or the Docker socket.</li><li>Ratings without reasons, or everything Critical.</li><li>Mitigations like "improve security" instead of a setting and a value.</li><li>Verification steps that cannot be run, or that target real systems instead of a lab copy.</li></ul>
+<h2>Free tools that work for this task</h2><p>diagrams.net (draw.io) or Mermaid Live Editor, OWASP Threat Dragon (free, open source), Excel, Google Sheets or LibreOffice Calc, Google Docs or Word (export to PDF).</p>
+<h2>What to submit</h2>
+<div class="submit"><p><strong>Deliverable:</strong> Threat-model diagram, risk register, and prioritized hardening checklist.</p><p>Submit one public or view-only link. Put supporting files in the same repository, folder, or project page so one link is enough.</p>
+<p>Videos go on Google Drive shared as &ldquo;Anyone with the link&rdquo;. YouTube links are not accepted.</p></div>
+<footer><p>Every person, company, product and number in this pack is fictional and made by EdVyro for practice.
+You may use these files in your submission and your portfolio. Online guide for this task:
+<a href="https://edvyro.in/datasets/task-kits/cyber-security-task-1.html">https://edvyro.in/datasets/task-kits/cyber-security-task-1.html</a></p><p>Track icon: Solar Icons by 480 Design, CC BY 4.0.</p></footer>
+</article></main></body></html>

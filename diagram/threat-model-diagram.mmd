@@ -1,0 +1,60 @@
+%% Vidyanta Student Portal — Threat Model Diagram (As built on 30 Nov 2026)
+%% Fictional system for practice. Includes trust boundaries (TB1-TB6), entry points (EP1-EP6),
+%% numbered flows from portal-overview.md (F1-F11), and config-discovered paths (F12-F17).
+flowchart LR
+  students["Students & faculty<br/>browser or phone"]
+  admins["Admins (IT office)<br/>browser"]
+  internet["Any internet host<br/>unauthenticated / attacker"]
+  itstaff["IT staff laptop<br/>SSH client"]
+
+  subgraph TB1["TB1: Internet <-> Server Perimeter (One rented Ubuntu + Docker server, UFW active)"]
+    subgraph EDGE["Edge & Reverse Proxy"]
+      nginx("nginx [EP1]<br/>ports 80 HTTP & 443 TLS 1.0-1.2<br/>/uploads/ autoindex on")
+    end
+
+    subgraph TB2["TB2: Reverse Proxy <-> App Runtime"]
+      api("Portal API [EP2 :3000, EP4 Webhook]<br/>Node.js 16 + Express (root user)<br/>NODE_ENV=development, no rate limit")
+      subgraph TB3["TB3: Student/Faculty <-> Admin Boundary (/admin/, no MFA)"]
+        adminapi("Admin routes (/admin/)<br/>user mgmt, CSV export, container restart")
+      end
+    end
+
+    subgraph TB4["TB4: App Runtime <-> Data Stores & Disk"]
+      redis[("Redis<br/>sessions (TTL 30d, 127.0.0.1:6379)")]
+      uploads[("Uploads folder<br/>/srv/portal/uploads (UPLOAD_ALLOWED_TYPES=*)")]
+      pg[("PostgreSQL 13 [EP3 :5432]<br/>students, marks, fees, users")]
+      logs[("Server logs<br/>nginx + app (warn, 7d local)")]
+    end
+
+    subgraph TB6["TB6: Host OS, Docker Control Plane & SSH Management"]
+      sshd("sshd [EP5]<br/>port 22 (root + password, no fail2ban)")
+      docker("Host Docker daemon<br/>/var/run/docker.sock")
+      backup("Backup job<br/>cron 02:00, backup.sh")
+    end
+  end
+
+  subgraph TB5["TB5: Server <-> External Third-Party Services"]
+    payrail["PayRail [EP4]<br/>payment gateway (unsigned webhook)"]
+    maildrift["MailDrift<br/>email API (API key in .env)"]
+    bucket[("Object storage [EP6]<br/>vidyanta-backups (--acl-public)")]
+  end
+
+  students -- "F1 pages & API (:80/:443)" --> nginx
+  admins -- "F11 /admin/ (no MFA, no IP allowlist)" --> nginx
+  nginx -- "F2 HTTP :3000" --> api
+  api --- adminapi
+  api -- "F4 sessions" --> redis
+  api -- "F5 save uploads" --> uploads
+  uploads -- "F5b /uploads/ direct (no auth)" --> nginx
+  api -- "F3 SQL" --> pg
+  api -- "F16 logs (warn, 7d)" --> logs
+  api -- "F6 reset emails (API key)" --> maildrift
+  students -- "F7 pay fees (redirect)" --> payrail
+  payrail -- "F8 unsigned webhook POST" --> api
+  api -. "F13 docker.sock (host root escape)" .-> docker
+  backup -- "F12 pg_dump :5432" --> pg
+  backup -- "F9 nightly dump (--acl-public)" --> bucket
+  itstaff -- "F10 SSH :22" --> sshd
+  internet -. "F14 direct :3000 bypass (UFW #4)" .-> api
+  internet -. "F15 direct :5432 DB (UFW #5)" .-> pg
+  internet -. "F17 public bucket read (--acl-public)" .-> bucket

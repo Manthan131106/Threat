@@ -1,0 +1,289 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1020" width="1500" height="1020" font-family="Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <title>Vidyanta Student Portal — Threat Model Diagram (As built on 30 Nov 2026)</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#334155"/>
+    </marker>
+    <marker id="arrow-risk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#dc2626"/>
+    </marker>
+    <marker id="arrow-ext" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#2563eb"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1500" height="1020" fill="#ffffff"/>
+
+  <!-- Header -->
+  <text x="30" y="34" font-size="21" font-weight="700" fill="#1e1b4b">Vidyanta Student Portal — Threat Model Diagram</text>
+  <text x="30" y="56" font-size="13" fill="#475569">As built on 30 Nov 2026 (fictional system for practice). Flows F1–F11 from portal-overview.md; F12–F17, Trust Boundaries (TB1–TB6) &amp; Entry Points (EP1–EP6) from config/.</text>
+
+  <!-- TB1: Internet <-> Server Perimeter -->
+  <rect x="275" y="108" width="878" height="760" rx="14" fill="#f8fafc" stroke="#dc2626" stroke-width="2.2" stroke-dasharray="9 5"/>
+  <rect x="290" y="97" width="445" height="22" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1"/>
+  <text x="300" y="112" font-size="12" font-weight="700" fill="#991b1b">TB1: Internet &lt;-&gt; Server Perimeter (One rented Ubuntu + Docker server, UFW)</text>
+
+  <!-- TB2: Reverse Proxy <-> App Runtime -->
+  <rect x="572" y="150" width="262" height="212" rx="12" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.8" stroke-dasharray="7 4"/>
+  <rect x="584" y="140" width="212" height="20" rx="4" fill="#ede9fe" stroke="#7c3aed" stroke-width="1"/>
+  <text x="592" y="154" font-size="11" font-weight="700" fill="#5b21b6">TB2: Reverse Proxy &lt;-&gt; App Runtime</text>
+
+  <!-- TB4: App Runtime <-> Data Stores & Disk -->
+  <rect x="858" y="150" width="276" height="444" rx="12" fill="#ecfeff" fill-opacity="0.35" stroke="#0e7490" stroke-width="1.8" stroke-dasharray="7 4"/>
+  <rect x="870" y="140" width="244" height="20" rx="4" fill="#cffafe" stroke="#0e7490" stroke-width="1"/>
+  <text x="880" y="154" font-size="11.5" font-weight="700" fill="#155e75">TB4: App Runtime &lt;-&gt; Data Stores &amp; Disk</text>
+
+  <!-- TB6: Host OS, Docker Control Plane & SSH -->
+  <rect x="295" y="680" width="839" height="170" rx="12" fill="#fffbeb" fill-opacity="0.55" stroke="#b45309" stroke-width="1.8" stroke-dasharray="7 4"/>
+  <rect x="309" y="670" width="352" height="20" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="1"/>
+  <text x="319" y="684" font-size="11.5" font-weight="700" fill="#92400e">TB6: Host OS, Docker Control Plane &amp; SSH Management</text>
+
+  <!-- TB5: Server <-> External Third-Party Services -->
+  <rect x="1186" y="108" width="284" height="760" rx="14" fill="#eff6ff" fill-opacity="0.38" stroke="#2563eb" stroke-width="2" stroke-dasharray="9 5"/>
+  <rect x="1200" y="97" width="244" height="22" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1"/>
+  <text x="1210" y="112" font-size="12" font-weight="700" fill="#1e40af">TB5: External Third-Party Services</text>
+
+  <!-- External Entities (Left column) -->
+  <rect x="30" y="162" width="205" height="68" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+  <text x="132" y="191" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="middle">Students &amp; faculty</text>
+  <text x="132" y="210" font-size="11.5" fill="#475569" text-anchor="middle">browser or phone (1,520 users)</text>
+
+  <rect x="30" y="286" width="205" height="68" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+  <text x="132" y="315" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="middle">Admins (IT office)</text>
+  <text x="132" y="334" font-size="11.5" fill="#475569" text-anchor="middle">browser /admin/ (3 users)</text>
+
+  <rect x="30" y="440" width="205" height="74" fill="#fef2f2" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <text x="132" y="469" font-size="14.5" font-weight="700" fill="#991b1b" text-anchor="middle">Any internet host</text>
+  <text x="132" y="487" font-size="11.5" fill="#7f1d1d" text-anchor="middle">unauthenticated / attacker</text>
+  <text x="132" y="502" font-size="10.5" fill="#991b1b" text-anchor="middle">(exposed ports &amp; public S3)</text>
+
+  <rect x="30" y="724" width="205" height="68" fill="#ffffff" stroke="#334155" stroke-width="1.6"/>
+  <text x="132" y="753" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="middle">IT staff laptop</text>
+  <text x="132" y="772" font-size="11.5" fill="#475569" text-anchor="middle">SSH client (2 staff)</text>
+
+  <!-- Edge: nginx -->
+  <rect x="315" y="168" width="220" height="78" rx="14" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.8"/>
+  <text x="425" y="197" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">nginx</text>
+  <text x="425" y="215" font-size="11.5" fill="#475569" text-anchor="middle">ports 80 HTTP &amp; 443 TLS 1.0–1.2</text>
+  <text x="425" y="231" font-size="11" fill="#6d28d9" text-anchor="middle">/uploads/ autoindex on</text>
+  <!-- EP1 badge cleanly on top-right -->
+  <rect x="488" y="157" width="38" height="20" rx="10" fill="#dc2626"/>
+  <text x="507" y="171" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">EP1</text>
+
+  <!-- Portal API + TB3 inside TB2 -->
+  <rect x="590" y="182" width="226" height="168" rx="14" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.8"/>
+  <text x="703" y="207" font-size="15" font-weight="700" fill="#0f172a" text-anchor="middle">Portal API</text>
+  <text x="703" y="224" font-size="11.5" fill="#475569" text-anchor="middle">Node.js 16 + Express (:3000)</text>
+  <text x="703" y="240" font-size="11" fill="#475569" text-anchor="middle">runs as root; dev mode; no rate limit</text>
+  <!-- TB3 sub-box inside API -->
+  <rect x="603" y="254" width="200" height="82" rx="8" fill="#ffffff" stroke="#a21caf" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <text x="703" y="272" font-size="11.5" font-weight="700" fill="#86198f" text-anchor="middle">TB3: Role &amp; Admin Boundary</text>
+  <text x="703" y="289" font-size="11" fill="#475569" text-anchor="middle">/admin/ routes (no MFA, no IP allow)</text>
+  <text x="703" y="305" font-size="11" fill="#475569" text-anchor="middle">/api/payments/webhook (unsigned)</text>
+  <text x="703" y="321" font-size="11" fill="#475569" text-anchor="middle">BOLA/upload &amp; role checks</text>
+  <!-- EP2 & EP4 badges cleanly placed -->
+  <rect x="594" y="171" width="38" height="20" rx="10" fill="#dc2626"/>
+  <text x="613" y="185" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">EP2</text>
+  <rect x="770" y="171" width="38" height="20" rx="10" fill="#dc2626"/>
+  <text x="789" y="185" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">EP4</text>
+
+  <!-- Data Stores inside TB4 -->
+  <!-- Redis -->
+  <rect x="876" y="168" width="224" height="62" fill="#ecfeff"/>
+  <line x1="876" y1="168" x2="1100" y2="168" stroke="#0e7490" stroke-width="2"/>
+  <line x1="876" y1="230" x2="1100" y2="230" stroke="#0e7490" stroke-width="2"/>
+  <text x="988" y="194" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="middle">Redis 7</text>
+  <text x="988" y="213" font-size="11.5" fill="#475569" text-anchor="middle">sessions (TTL 30d, 127.0.0.1:6379)</text>
+
+  <!-- Uploads folder -->
+  <rect x="876" y="254" width="224" height="66" fill="#ecfeff"/>
+  <line x1="876" y1="254" x2="1100" y2="254" stroke="#0e7490" stroke-width="2"/>
+  <line x1="876" y1="320" x2="1100" y2="320" stroke="#0e7490" stroke-width="2"/>
+  <text x="988" y="281" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="middle">Uploads folder</text>
+  <text x="988" y="299" font-size="11.5" fill="#475569" text-anchor="middle">/srv/portal/uploads (types: *)</text>
+  <text x="988" y="313" font-size="10.5" fill="#0e7490" text-anchor="middle">predictable names: roll-course.pdf</text>
+
+  <!-- PostgreSQL 13 -->
+  <rect x="876" y="382" width="224" height="74" fill="#ecfeff"/>
+  <line x1="876" y1="382" x2="1100" y2="382" stroke="#0e7490" stroke-width="2"/>
+  <line x1="876" y1="456" x2="1100" y2="456" stroke="#0e7490" stroke-width="2"/>
+  <text x="988" y="409" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="middle">PostgreSQL 13</text>
+  <text x="988" y="427" font-size="11.5" fill="#475569" text-anchor="middle">students, marks, fees, users</text>
+  <text x="988" y="443" font-size="11" fill="#b91c1c" text-anchor="middle">port 5432 open; weak pass</text>
+  <!-- EP3 badge cleanly on top-right -->
+  <rect x="1054" y="371" width="38" height="20" rx="10" fill="#dc2626"/>
+  <text x="1073" y="385" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">EP3</text>
+
+  <!-- Server Logs (shifted slightly left so F12 passes cleanly on right) -->
+  <rect x="876" y="508" width="194" height="66" fill="#ecfeff"/>
+  <line x1="876" y1="508" x2="1070" y2="508" stroke="#0e7490" stroke-width="2"/>
+  <line x1="876" y1="574" x2="1070" y2="574" stroke="#0e7490" stroke-width="2"/>
+  <text x="973" y="535" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="middle">Server logs</text>
+  <text x="973" y="553" font-size="11.5" fill="#475569" text-anchor="middle">nginx + app logs (disk)</text>
+  <text x="973" y="567" font-size="10.5" fill="#475569" text-anchor="middle">LOG_LEVEL=warn, 7d retention</text>
+
+  <!-- Processes inside TB6 -->
+  <!-- sshd -->
+  <rect x="315" y="722" width="220" height="72" rx="14" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.8"/>
+  <text x="425" y="750" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="middle">sshd (port 22)</text>
+  <text x="425" y="768" font-size="11.5" fill="#475569" text-anchor="middle">PermitRootLogin yes, PasswordAuth</text>
+  <text x="425" y="783" font-size="11" fill="#b91c1c" text-anchor="middle">no AllowUsers, no fail2ban</text>
+  <!-- EP5 badge cleanly on top-right -->
+  <rect x="488" y="711" width="38" height="20" rx="10" fill="#dc2626"/>
+  <text x="507" y="725" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">EP5</text>
+
+  <!-- Host Docker Daemon -->
+  <rect x="590" y="722" width="226" height="72" rx="14" fill="#fef3c7" stroke="#b45309" stroke-width="1.8"/>
+  <text x="703" y="750" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="middle">Host Docker daemon</text>
+  <text x="703" y="768" font-size="11.5" fill="#475569" text-anchor="middle">/var/run/docker.sock mounted</text>
+  <text x="703" y="783" font-size="11" fill="#92400e" text-anchor="middle">full root control of Ubuntu host</text>
+
+  <!-- Backup job -->
+  <rect x="876" y="722" width="228" height="72" rx="14" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.8"/>
+  <text x="990" y="750" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="middle">Backup job (cron 02:00)</text>
+  <text x="990" y="768" font-size="11.5" fill="#475569" text-anchor="middle">backup.sh -&gt; /tmp/portal-*.sql</text>
+  <text x="990" y="783" font-size="11" fill="#b91c1c" text-anchor="middle">restore untested; CLI DB password</text>
+
+  <!-- External Services inside TB5 -->
+  <!-- PayRail -->
+  <rect x="1212" y="160" width="232" height="74" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="1328" y="188" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="middle">PayRail</text>
+  <text x="1328" y="206" font-size="11.5" fill="#475569" text-anchor="middle">payment gateway (external)</text>
+  <text x="1328" y="222" font-size="11" fill="#b91c1c" text-anchor="middle">WEBHOOK_VERIFY=false</text>
+
+  <!-- MailDrift -->
+  <rect x="1212" y="330" width="232" height="70" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+  <text x="1328" y="359" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="middle">MailDrift</text>
+  <text x="1328" y="378" font-size="11.5" fill="#475569" text-anchor="middle">email API (external)</text>
+  <text x="1328" y="392" font-size="10.5" fill="#475569" text-anchor="middle">API key in /srv/portal/.env</text>
+
+  <!-- Object storage -->
+  <rect x="1212" y="722" width="232" height="72" fill="#ecfeff"/>
+  <line x1="1212" y1="722" x2="1444" y2="722" stroke="#0e7490" stroke-width="2"/>
+  <line x1="1212" y1="794" x2="1444" y2="794" stroke="#0e7490" stroke-width="2"/>
+  <text x="1328" y="750" font-size="14.5" font-weight="700" fill="#0f172a" text-anchor="middle">Object storage</text>
+  <text x="1328" y="768" font-size="11.5" fill="#475569" text-anchor="middle">bucket vidyanta-backups</text>
+  <text x="1328" y="784" font-size="11" fill="#b91c1c" text-anchor="middle">--acl-public (internet readable!)</text>
+  <!-- EP6 badge cleanly on top-right -->
+  <rect x="1400" y="711" width="38" height="20" rx="10" fill="#dc2626"/>
+  <text x="1419" y="725" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">EP6</text>
+
+  <!-- DATA FLOWS -->
+  <!-- F1: Students -> nginx -->
+  <polyline points="235,196 315,196" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="275" y="186" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">F1 :80/:443</text>
+
+  <!-- F11: Admins -> nginx -->
+  <polyline points="235,320 258,320 258,224 315,224" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="252" y="272" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="4">F11 /admin/</text>
+
+  <!-- F2: nginx -> Portal API -->
+  <polyline points="535,208 590,208" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="562" y="198" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">F2 HTTP</text>
+
+  <!-- F4: Portal API -> Redis -->
+  <polyline points="816,198 876,198" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="846" y="188" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">F4</text>
+
+  <!-- F5: Portal API -> Uploads -->
+  <polyline points="816,272 876,272" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="846" y="262" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">F5</text>
+
+  <!-- F5b: Uploads -> nginx -> Any browser -->
+  <polyline points="876,308 846,308 846,372 425,372 425,246" fill="none" stroke="#dc2626" stroke-width="1.7" stroke-dasharray="5 3" marker-end="url(#arrow-risk)"/>
+  <text x="412" y="365" font-size="11.5" font-weight="600" fill="#991b1b" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">F5b /uploads/ direct (no auth, autoindex)</text>
+
+  <!-- F3: Portal API -> PostgreSQL 13 -->
+  <polyline points="816,294 836,294 836,404 876,404" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="842" y="396" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4">F3 SQL</text>
+
+  <!-- F16: Portal API -> Server logs -->
+  <polyline points="780,350 780,541 876,541" fill="none" stroke="#334155" stroke-width="1.6" marker-end="url(#arrow)"/>
+  <text x="826" y="533" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">F16 logs</text>
+
+  <!-- F6: Portal API -> MailDrift -->
+  <polyline points="816,342 1166,342 1166,365 1212,365" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-ext)"/>
+  <text x="1032" y="336" font-size="11.5" font-weight="600" fill="#1e40af" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">F6 reset emails (API key)</text>
+
+  <!-- F7: Students -> PayRail (above TB1) -->
+  <polyline points="132,162 132,80 1328,80 1328,160" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-ext)"/>
+  <text x="740" y="74" font-size="11.5" font-weight="600" fill="#1e40af" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">F7 pay fees (browser redirect)</text>
+
+  <!-- F8: PayRail -> Portal API (unsigned webhook) -->
+  <polyline points="1212,182 1166,182 1166,128 806,128 806,172" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrow-risk)"/>
+  <text x="1005" y="123" font-size="11.5" font-weight="600" fill="#991b1b" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">F8 unsigned payment webhook</text>
+
+  <!-- F13: Portal API -> Host Docker daemon -->
+  <polyline points="703,350 703,722" fill="none" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 3" marker-end="url(#arrow-risk)"/>
+  <text x="713" y="636" font-size="11.5" font-weight="700" fill="#991b1b" text-anchor="start" paint-order="stroke" stroke="#ffffff" stroke-width="4">F13 docker.sock (host root escape)</text>
+
+  <!-- F12: Backup job -> PostgreSQL (clean route to right of Server logs!) -->
+  <polyline points="1086,722 1086,456" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="1080" y="646" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="end" paint-order="stroke" stroke="#ffffff" stroke-width="4">F12 pg_dump :5432</text>
+
+  <!-- F9: Backup job -> Object storage -->
+  <polyline points="1104,758 1212,758" fill="none" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-ext)"/>
+  <text x="1158" y="748" font-size="11.5" font-weight="600" fill="#1e40af" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">F9 dump</text>
+
+  <!-- F10: IT staff -> sshd -->
+  <polyline points="235,758 315,758" fill="none" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="275" y="748" font-size="11.5" font-weight="600" fill="#0f172a" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">F10 SSH :22</text>
+
+  <!-- Config-discovered exposed bypass paths from Any Internet Host -->
+  <!-- F14: Direct :3000 bypass -->
+  <polyline points="235,456 508,456 508,266 590,266" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6 3" marker-end="url(#arrow-risk)"/>
+  <text x="380" y="449" font-size="11.5" font-weight="600" fill="#991b1b" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">F14 direct :3000 bypass (UFW #4)</text>
+
+  <!-- F15: Direct :5432 PostgreSQL -->
+  <polyline points="235,478 634,478 634,432 876,432" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6 3" marker-end="url(#arrow-risk)"/>
+  <text x="415" y="493" font-size="11.5" font-weight="600" fill="#991b1b" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">F15 direct DB :5432 (UFW #5)</text>
+
+  <!-- F17: Direct public bucket read (clean corridor to top of Object storage!) -->
+  <polyline points="132,514 132,618 1328,618 1328,722" fill="none" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="6 3" marker-end="url(#arrow-risk)"/>
+  <text x="440" y="612" font-size="11.5" font-weight="600" fill="#991b1b" text-anchor="middle" paint-order="stroke" stroke="#ffffff" stroke-width="4">F17 unauthenticated public S3 read (--acl-public)</text>
+
+  <!-- Legend Box -->
+  <rect x="30" y="888" width="1440" height="108" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="48" y="911" font-size="12.5" font-weight="700" fill="#1e1b4b">Legend &amp; Trust Boundaries</text>
+
+  <!-- Row 1 of Legend -->
+  <rect x="48" y="924" width="22" height="16" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+  <text x="76" y="936" font-size="11" fill="#334155">External entity</text>
+
+  <rect x="164" y="924" width="22" height="16" rx="6" fill="#ede9fe" stroke="#6d28d9" stroke-width="1.4"/>
+  <text x="192" y="936" font-size="11" fill="#334155">Process</text>
+
+  <rect x="250" y="924" width="22" height="16" fill="#ecfeff"/>
+  <line x1="250" y1="924" x2="272" y2="924" stroke="#0e7490" stroke-width="2"/>
+  <line x1="250" y1="940" x2="272" y2="940" stroke="#0e7490" stroke-width="2"/>
+  <text x="278" y="936" font-size="11" fill="#334155">Data store</text>
+
+  <line x1="346" y1="932" x2="376" y2="932" stroke="#334155" stroke-width="1.8" marker-end="url(#arrow)"/>
+  <text x="382" y="936" font-size="11" fill="#334155">Internal flow</text>
+
+  <line x1="464" y1="932" x2="494" y2="932" stroke="#2563eb" stroke-width="1.8" marker-end="url(#arrow-ext)"/>
+  <text x="500" y="936" font-size="11" fill="#1e40af">External flow</text>
+
+  <line x1="586" y1="932" x2="616" y2="932" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#arrow-risk)"/>
+  <text x="622" y="936" font-size="11" fill="#991b1b">Exposed / high-risk flow</text>
+
+  <rect x="768" y="923" width="28" height="18" rx="4" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <text x="802" y="936" font-size="11" fill="#334155">Trust boundary (TB1–TB6)</text>
+
+  <rect x="954" y="922" width="32" height="18" rx="9" fill="#dc2626"/>
+  <text x="970" y="935" font-size="10.5" font-weight="700" fill="#ffffff" text-anchor="middle">EP#</text>
+  <text x="992" y="936" font-size="11" fill="#334155">Entry point (EP1 nginx, EP2 :3000, EP3 :5432, EP4 webhook, EP5 SSH, EP6 S3)</text>
+
+  <!-- Row 2 of Legend: TB summary -->
+  <text x="48" y="964" font-size="11" fill="#475569">
+    <tspan font-weight="700" fill="#991b1b">TB1:</tspan> Internet &lt;-&gt; Server (F1, F5b, F8, F10, F11, F14, F15)   |
+    <tspan font-weight="700" fill="#5b21b6">TB2:</tspan> nginx &lt;-&gt; Portal API (F2, bypass F14)   |
+    <tspan font-weight="700" fill="#86198f">TB3:</tspan> Student/Faculty &lt;-&gt; Admin / Webhook (F11, F8)
+  </text>
+  <text x="48" y="982" font-size="11" fill="#475569">
+    <tspan font-weight="700" fill="#155e75">TB4:</tspan> App &lt;-&gt; Data Stores (F3, F4, F5, F5b, F12, F15, F16)   |
+    <tspan font-weight="700" fill="#1e40af">TB5:</tspan> Server &lt;-&gt; External APIs/Storage (F6, F7, F8, F9, F17)   |
+    <tspan font-weight="700" fill="#92400e">TB6:</tspan> Host OS &amp; Control Plane (F10, F12, F13)
+  </text>
+</svg>

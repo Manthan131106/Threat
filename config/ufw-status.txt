@@ -1,0 +1,10 @@
+$ sudo ufw status numbered      (snapshot 2026-11-30, fictional)
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    Anywhere
+[ 2] 80/tcp                     ALLOW IN    Anywhere
+[ 3] 443/tcp                    ALLOW IN    Anywhere
+[ 4] 3000/tcp                   ALLOW IN    Anywhere        # testing, June 2026
+[ 5] 5432/tcp                   ALLOW IN    Anywhere        # reporting tool, "temporary"
